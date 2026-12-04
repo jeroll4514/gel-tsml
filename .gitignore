@@ -1,0 +1,19 @@
+# Data: keep the folder, ignore contents
+data/*
+!data/.gitkeep
+*.npz
+
+# Outputs: keep the folder, ignore contents
+results/*
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+*:Zone.Identifier

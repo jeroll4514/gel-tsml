@@ -7,10 +7,10 @@ import matplotlib.pyplot as plt
 from pathlib import Path
 from sklearn.metrics import roc_auc_score
 
-from gel_ts import time_series
-from gel_windows import OUTCOMES, detect_events, make_windows
-from gel_cv import cross_validate, cross_validate_foldwise, test_predictions, experiment_level_outcome
-from spatial_features import normalize_per_experiment
+from src.time_series import time_series
+from src.windows import OUTCOMES, detect_events, make_windows
+from src.cross_validation import cross_validate, cross_validate_foldwise, test_predictions, experiment_level_outcome
+from src.spatial_features import normalize_per_experiment
 
 # TEMP since I use WSL
 import os
@@ -19,7 +19,9 @@ os.environ["XLA_PYTHON_CLIENT_MEM_FRACTION"] = "0.5"
 # ============================================================= #
 # Settings
 
-NPZ_PATH = Path("Maskeddatatoupload.npz")
+ROOT = Path(__file__).resolve().parent.parent
+
+NPZ_PATH = ROOT / "data" / "Maskeddatatoupload.npz"
 FEATURES = ("u_px", "v_px", "exx", "eyy", "exy", "I1", "Henky", "E_max", "E_min")
 
 SPATIAL = "pca"         # "average" = spatial averaging, "summary" = mean + the statistics below, "pca" = summary + PCA scores
@@ -40,7 +42,7 @@ EVENT_FRAMES = None     # or {"20240824-2-rip-y": [8, 12], ...} to overide the d
 LAMS = np.logspace(-3, 3, 31) # regularization strengths
 MODELS = {"ridge": 0.0, "lasso": 1.0} # name --> L1_ratio
 BACKEND = "jax"         # "jax" or "sklearn" (same results; testing shows sklearn lasso is much slower)
-OUT_DIR = Path("results")
+OUT_DIR = ROOT / "results"
 
 pd.set_option("display.width", 200)
 pd.set_option("display.max_columns", 20)

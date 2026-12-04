@@ -18,9 +18,9 @@ import jax.numpy as jnp
 
 from itertools import permutations
 
-from jax_linear import fit_grid as fit_grid_jax
-from gel_windows import window_set
-from sklearn_linear import fit_grid as fit_grid_sklearn
+from .jax_linear import fit_grid as fit_grid_jax
+from .windows import window_set
+from .sklearn_linear import fit_grid as fit_grid_sklearn
 
 FIT_BACKENDS = {"jax": fit_grid_jax, "sklearn": fit_grid_sklearn}
 

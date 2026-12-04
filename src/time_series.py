@@ -2,8 +2,8 @@ import numpy as np
 
 from pathlib import Path
 
-from gel_io import load_data
-from spatial_features import summarize_frames, grid_fields, fit_pca, project_pca
+from .gel_io import load_data
+from .spatial_features import summarize_frames, grid_fields, fit_pca, project_pca
 
 class time_series:
 	"""
