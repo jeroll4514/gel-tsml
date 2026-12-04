@@ -12,10 +12,6 @@ from src.windows import OUTCOMES, detect_events, make_windows
 from src.cross_validation import cross_validate, cross_validate_foldwise, test_predictions, experiment_level_outcome
 from src.spatial_features import normalize_per_experiment
 
-# TEMP since I use WSL
-import os
-os.environ["XLA_PYTHON_CLIENT_MEM_FRACTION"] = "0.5"
-
 # ============================================================= #
 # Settings
 
